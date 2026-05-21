@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, AlertCircle, Info } from 'lucide-react';
 import { Inventory, Location } from '../types';
-import { RECIPE_REQUIREMENTS, RECIPE_LABELS, INGREDIENT_ICONS, INGREDIENT_NAMES, UI_STRINGS } from '../constants';
+import { UI_STRINGS } from '../constants';
 import { audio } from '../audioManager';
 import { useGame } from '../context/GameContext';
+import { useGameData } from '../context/DataContext';
 
 export default function PreFlightModal({
   isOpen,
@@ -25,6 +26,8 @@ export default function PreFlightModal({
     currentLocation,
     gas: currentFuel,
   } = useGame();
+  
+  const { data } = useGameData();
 
   const selectedLocation = selectedLocationProp ?? currentLocation;
 
@@ -40,7 +43,8 @@ export default function PreFlightModal({
   };
 
   const canCraft = (recipeId: string) => {
-    const reqs = RECIPE_REQUIREMENTS[recipeId];
+    if (!data) return true;
+    const reqs = data.recipes[recipeId]?.requirements;
     if (!reqs) return true;
     return Object.entries(reqs).every(([id, qty]) => getStockCount(id) >= qty);
   };
@@ -77,7 +81,7 @@ export default function PreFlightModal({
               {unlockedRecipes.map((recipeId, index) => {
                 const isActive = activeMenu.includes(recipeId);
                 const available = canCraft(recipeId);
-                const label = RECIPE_LABELS[recipeId] || recipeId;
+                const label = data?.recipes[recipeId]?.label || recipeId;
                 
                 return (
                   <div 
@@ -111,12 +115,14 @@ export default function PreFlightModal({
                         >
                           <div className="text-[8px] font-bold text-terminal/60 mb-1 uppercase tracking-tighter">&gt; REQUIRED LOGISTICS:</div>
                           <div className="space-y-1">
-                            {Object.entries(RECIPE_REQUIREMENTS[recipeId] || {}).map(([ingId, qty], i) => {
+                            {Object.entries(data?.recipes[recipeId]?.requirements || {}).map(([ingId, qty], i) => {
                               const stock = getStockCount(ingId);
                               const isShort = stock < qty;
+                              const icon = data?.ingredients[ingId]?.icon || '?';
+                              const name = data?.ingredients[ingId]?.name || ingId;
                               return (
                                 <div key={`preflight-req-${recipeId}-${ingId}-${i}`} className={`text-[9px] flex justify-between ${isShort ? 'text-red-500' : 'text-terminal/80'}`}>
-                                  <span>[{INGREDIENT_ICONS[ingId] || '?'}] {INGREDIENT_NAMES[ingId] || ingId}:</span>
+                                  <span>[{icon}] {name}:</span>
                                   <span>{stock} in stock</span>
                                 </div>
                               );

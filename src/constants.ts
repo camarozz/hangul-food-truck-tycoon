@@ -3,47 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export const RECIPE_REQUIREMENTS: Record<string, Record<string, number>> = {
-  burger: { beef: 1, bun: 1 },
-  cheeseburger: { beef: 1, bun: 1, cheese: 1 },
-  fries: { potato: 1 },
-  kimchiburger: { beef: 1, bun: 1, kimchi: 1 },
-  soda: { soda: 1 },
-  juice: { juice: 1 },
-};
 
-export const RECIPE_LABELS: Record<string, string> = {
-  burger: 'Burger (버거)',
-  cheeseburger: 'Cheese Burger (치즈버거)',
-  fries: 'French Fries (감자튀김)',
-  kimchiburger: 'Kimchi Burger (김치버거)',
-  soda: 'Cold Soda (음료수)',
-  juice: 'Organic Juice (주스)',
-};
-
-export const INGREDIENT_ICONS: Record<string, string> = {
-  beef: '🥩',
-  bun: '🍞',
-  cheese: '🧀',
-  potato: '🥔',
-  kimchi: '🥬',
-  soda: '🥤',
-  juice: '🧃',
-  onion: '🧅',
-};
-
-export const INGREDIENT_NAMES: Record<string, string> = {
-  beef: 'Meat',
-  bun: 'Buns',
-  cheese: 'Cheese',
-  potato: 'Potatoes',
-  kimchi: 'Kimchi',
-  soda: 'Soda',
-  juice: 'Juice',
-  onion: 'Onion',
-};
-
-export const GAME_VERSION = "v1.5.0";
+export const GAME_VERSION = "v1.5.1c";
 
 // ====================== CENTRALIZED UI STRINGS ======================
 export const UI_STRINGS = {

@@ -32,6 +32,8 @@ import PreFlightModal from './components/PreFlightModal';
 import IntroCutscene from './components/IntroCutscene';
 import SystemBootSequence from './components/SystemBootSequence';
 import { GAME_VERSION, UI_STRINGS } from './constants';
+import { DataProvider, useGameData } from './context/DataContext';
+import { TutorialProvider } from './context/TutorialContext';
 
 // Re-export truck data so existing component imports (TruckCustomizer etc.) keep working
 export {
@@ -227,6 +229,26 @@ function AppShell() {
   };
 
   // ── Render ─────────────────────────────────────────────────────────────────
+  const { data, loading, error } = useGameData();
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 z-[5000] bg-[#0c0c0c] flex flex-col items-center justify-center font-mono text-terminal">
+        <motion.div animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.5, repeat: Infinity }} className="text-lg tracking-[0.5em] font-black">
+          [ LOADING RECIPE DATA ]
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="fixed inset-0 z-[5000] bg-[#0c0c0c] flex flex-col items-center justify-center font-mono text-red-500">
+        <div>ERROR LOADING GAME DATA: {error.message}</div>
+      </div>
+    );
+  }
+
   return (
     <div className={`h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden bg-[#0c0c0c] ${gameSettings.crtEffects ? 'crt-enabled' : ''}`}>
       <AnimatePresence>
@@ -647,9 +669,13 @@ function AppShell() {
 export default function App() {
   return (
     <GameBoundary>
-      <GameProvider>
-        <AppShell />
-      </GameProvider>
+      <DataProvider>
+        <GameProvider>
+          <TutorialProvider>
+            <AppShell />
+          </TutorialProvider>
+        </GameProvider>
+      </DataProvider>
     </GameBoundary>
   );
 }

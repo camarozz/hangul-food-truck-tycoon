@@ -31,6 +31,7 @@ import {
   OrderQueueItem,
   MarketItem,
   SaveData,
+  ThemeColor,
 } from '../types';
 
 import {
@@ -285,9 +286,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const palette = THEME_PALETTES[gameSettings.themeColor] || THEME_PALETTES.GREEN;
-    document.documentElement.style.setProperty('--terminal-color', palette.hex);
-    document.documentElement.style.setProperty('--terminal-color-rgb', palette.rgb);
-    document.documentElement.style.setProperty('--scanline-opacity', (palette.scanlineOpacity || 0.1).toString());
+    if (palette) {
+      document.documentElement.style.setProperty('--terminal-color', palette.hex);
+      document.documentElement.style.setProperty('--terminal-color-rgb', palette.rgb);
+      document.documentElement.style.setProperty('--scanline-opacity', (palette.scanlineOpacity || 0.1).toString());
+    }
   }, [gameSettings.themeColor]);
 
   // ── Audio sync ─────────────────────────────────────────────────────────────
@@ -323,8 +326,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
         CYAN: { milestone: '', reward: '' },
         MONOCHROME: { milestone: '', reward: '' },
       };
-      if (milestoneMap[theme].milestone) {
-        setLastUnlock({ milestone: milestoneMap[theme].milestone, reward: milestoneMap[theme].reward, theme });
+      const mapEntry = milestoneMap[theme];
+      if (mapEntry && mapEntry.milestone) {
+        setLastUnlock({ milestone: mapEntry.milestone, reward: mapEntry.reward, theme });
       }
       addLog(`SYSTEM: New Terminal Theme Unlocked: ${theme}!`);
       return { ...prev, unlockedThemes: [...prev.unlockedThemes, theme] };
@@ -492,14 +496,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
       if (data.truckConfig) {
         setTruckConfig({
-          adjective: data.truckConfig.adjective || TRUCK_ADJECTIVES[0],
-          color: data.truckConfig.color || TRUCK_COLORS[2],
+          adjective: data.truckConfig.adjective || TRUCK_ADJECTIVES[0]!,
+          color: data.truckConfig.color || TRUCK_COLORS[2]!,
           signboard: data.truckConfig.signboard || '버거',
-          prop: data.truckConfig.prop || TRUCK_PROPS[0],
-          window: data.truckConfig.window || TRUCK_WINDOWS[0],
-          wheel: data.truckConfig.wheel || TRUCK_WHEELS[0],
-          grill: data.truckConfig.grill || TRUCK_GRILLS[0],
-          underglow: data.truckConfig.underglow || TRUCK_UNDERGLOWS[0],
+          prop: data.truckConfig.prop || TRUCK_PROPS[0]!,
+          window: data.truckConfig.window || TRUCK_WINDOWS[0]!,
+          wheel: data.truckConfig.wheel || TRUCK_WHEELS[0]!,
+          grill: data.truckConfig.grill || TRUCK_GRILLS[0]!,
+          underglow: data.truckConfig.underglow || TRUCK_UNDERGLOWS[0]!,
           hasDoubleTires: data.truckConfig.hasDoubleTires || false,
         });
       }

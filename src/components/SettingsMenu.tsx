@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Volume2, Monitor, Languages, AlertTriangle, Play } from 'lucide-react';
+import { X, Volume2, Monitor, Languages, AlertTriangle, Play, Save, Upload } from 'lucide-react';
 
 import { useGame } from '../context/GameContext';
 import { ThemeColor } from '../types';
@@ -36,6 +36,63 @@ const SettingsMenu: React.FC<{
   const [activeTab, setActiveTab] = useState<'DISPLAY' | 'AUDIO' | 'SYSTEM'>('DISPLAY');
 
   const isDeleteDisabled = confirmText !== 'DELETE';
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleExport = () => {
+    try {
+      const dataStr = localStorage.getItem('kbite_save_data');
+      if (!dataStr) {
+        alert("No save data found to export.");
+        return;
+      }
+      
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      
+      const now = new Date();
+      const pad = (n: number) => n.toString().padStart(2, '0');
+      const filename = `kbite_save_${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.json`;
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      console.error("Export failed:", e);
+      alert("Failed to export save data.");
+    }
+  };
+
+  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const content = event.target?.result as string;
+        const parsed = JSON.parse(content);
+        
+        // Basic validation
+        if (typeof parsed !== 'object' || parsed === null || !('money' in parsed) || !('day' in parsed)) {
+          throw new Error("Invalid save file structure.");
+        }
+        
+        localStorage.setItem('kbite_save_data', JSON.stringify(parsed));
+        alert("Save data imported successfully. The game will now reload.");
+        window.location.reload();
+      } catch (err) {
+        console.error("Import failed:", err);
+        alert("Failed to import save data. The file might be corrupted or invalid.");
+      }
+      // Reset input
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    };
+    reader.readAsText(file);
+  };
 
   const unlockedOptions = ALL_THEME_OPTIONS.filter(opt => 
     opt.id === 'GREEN' || (settings.unlockedThemes || []).includes(opt.id)
@@ -290,6 +347,39 @@ const SettingsMenu: React.FC<{
                 </div>
                 <p className="text-[10px] opacity-60 leading-tight">
                   Review the data logs regarding your transition from corporate drone to K-BITE operator.
+                </p>
+              </section>
+
+              {/* Data Management */}
+              <section className="pt-4 border-t border-terminal/20 space-y-4">
+                <div className="flex items-center gap-2 text-terminal mb-2">
+                  <Save size={18} />
+                  <span className="text-sm font-bold uppercase">Data Management</span>
+                </div>
+                
+                <div className="flex gap-2">
+                  <button
+                    onClick={handleExport}
+                    className="flex-1 py-2 flex items-center justify-center gap-2 border border-terminal hover:bg-terminal/20 transition-all text-[10px] font-bold uppercase"
+                  >
+                    <Save size={14} /> EXPORT SAVE
+                  </button>
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex-1 py-2 flex items-center justify-center gap-2 border border-terminal hover:bg-terminal/20 transition-all text-[10px] font-bold uppercase"
+                  >
+                    <Upload size={14} /> IMPORT SAVE
+                  </button>
+                  <input 
+                    type="file" 
+                    accept=".json" 
+                    ref={fileInputRef} 
+                    className="hidden" 
+                    onChange={handleImport} 
+                  />
+                </div>
+                <p className="text-[10px] opacity-60 leading-tight">
+                  Backup your progress to a local file, or restore a previous backup. Importing a file will overwrite your current save and restart the system.
                 </p>
               </section>
 
