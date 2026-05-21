@@ -28,7 +28,17 @@ const PatchNotes: React.FC<PatchNotesProps> = ({ onClose }) => {
 
         <div className="p-6 space-y-6 overflow-y-auto max-h-[70vh] custom-scrollbar">
           <section className="space-y-2">
-            <h3 className="text-yellow-500 font-bold">&gt; [v1.5.0] - THE QUALITY CONTROL & PERSISTENCE UPDATE</h3>
+            <h3 className="text-yellow-500 font-bold">&gt; [v1.5.1c] - THE ARCHITECTURE & DATA UPDATE</h3>
+            <ul className="list-none space-y-1 pl-4 opacity-90 text-sm">
+              <li>- ARCHITECTURE: Refactored recipe requirements and labels out of constants into dynamic JSON configurations.</li>
+              <li>- SYSTEM: Implemented a robust finite state machine (FSM) via context to handle tutorial logic and state.</li>
+              <li>- DATA MANAGEMENT: Added local save data Export (.json) and Import features to the Settings Menu.</li>
+              <li>- STABILITY: Fixed variable collisions and optimized data loading flow.</li>
+            </ul>
+          </section>
+
+          <section className="space-y-2">
+            <h3 className="text-yellow-500 font-bold opacity-60">&gt; [v1.5.0] - THE QUALITY CONTROL & PERSISTENCE UPDATE</h3>
             <ul className="list-none space-y-1 pl-4 opacity-90 text-sm">
               <li>- LOGIC: Implemented strict Burger Construction rules; Cheese/Kimchi MUST be added before Garnish for order completion.</li>
               <li>- SYSTEM: Persistent Daily Market; Market catalog is now cached at the system level, preventing reshuffling when re-entering on the same day.</li>
