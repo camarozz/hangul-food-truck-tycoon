@@ -12,7 +12,7 @@ export interface UseCookingEngineProps {
   setOrderQueue: React.Dispatch<React.SetStateAction<OrderQueueItem[]>>;
   activeQueueIndex: number | null;
   setActiveQueueIndex: React.Dispatch<React.SetStateAction<number | null>>;
-  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'SERVE'>>;
+  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'COOKING' | 'SERVE'>>;
   patience: number;
   totalEarned: React.MutableRefObject<number>;
   totalRep: React.MutableRefObject<number>;
@@ -193,26 +193,32 @@ export function useCookingEngine({
     setFeedback({ message, type: 'success' });
 
     // === QUEUE LOGIC (Preserved from Fix #7 Refactor) ===
-    setOrderQueue(prev => {
-      const updated = [...prev];
-      if (!isIntermediate && activeQueueIndex !== null && activeQueueIndex >= 0 && updated[activeQueueIndex]) {
-        updated[activeQueueIndex]!.isCompleted = true;
-        updated[activeQueueIndex]!.completed = true; 
+    const updatedQueue = orderQueue.map((item, idx) => {
+      if (!isIntermediate && activeQueueIndex !== null && activeQueueIndex === idx) {
+        return { ...item, isCompleted: true, completed: true };
       }
-      return updated;
+      return item;
     });
+
+    setOrderQueue(updatedQueue);
+
+    const allCompleted = updatedQueue.every(item => item.isCompleted);
 
     if (isIntermediate) {
       setActiveQueueIndex(prev => {
         if (prev === null) return 0;
         let nextIndex = prev + 1;
-        while (nextIndex < orderQueue.length && orderQueue[nextIndex]?.isCompleted) {
+        while (nextIndex < updatedQueue.length && updatedQueue[nextIndex]?.isCompleted) {
           nextIndex++;
         }
-        return nextIndex < orderQueue.length ? nextIndex : prev;
+        return nextIndex < updatedQueue.length ? nextIndex : prev;
       });
     } else {
-      setServingPhase('QUEUE');
+      if (allCompleted) {
+        setServingPhase('SERVE');
+      } else {
+        setServingPhase('QUEUE');
+      }
     }
   };
 
@@ -322,14 +328,21 @@ export function useCookingEngine({
   };
 
   const checkAutomation = () => {
-    if (isProcessingServe) return;
+    if (isProcessingServe) {
+      console.warn("checkAutomation aborted: isProcessingServe is true");
+      return;
+    }
     if (ruinedDish) {
       setFeedback({ message: 'ERROR: CLEAR THE TRASH FIRST!', type: 'error' });
       return;
     }
 
     const activeItem = activeQueueIndex !== null ? orderQueue[activeQueueIndex] : null;
-    if (!activeItem) return;
+    if (!activeItem) {
+      console.warn("checkAutomation aborted: activeItem is null. activeQueueIndex =", activeQueueIndex, "orderQueue =", orderQueue);
+      setFeedback({ message: 'ERROR: NO ACTIVE ORDER SELECTED!', type: 'error' });
+      return;
+    }
 
     if (isStockDepletedForOrder(activeItem)) {
       setFeedback({ message: 'ERROR: INSUFFICIENT STOCK FOR TOTAL ORDER!', type: 'error' });

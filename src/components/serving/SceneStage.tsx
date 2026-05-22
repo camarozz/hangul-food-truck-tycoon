@@ -26,7 +26,7 @@ const SceneStage: React.FC<SceneStageProps> = React.memo(({
         <span>[ LOCATION: {location?.name.toUpperCase()} ({location?.koName}) ]</span>
       </div>
       
-      <div className="flex-1 relative flex flex-col items-center justify-end pb-4 overflow-hidden">
+      <div className="flex-1 relative flex flex-col items-center justify-end pb-2 overflow-hidden">
         {/* Background Layer */}
         <pre className="ascii-art text-[8px] sm:text-[10px] leading-tight absolute top-4 select-none pointer-events-none opacity-20" style={{ color: 'var(--terminal-color)' }}>
           {location ? LOCATION_BACKGROUNDS[location.id]?.bg : LOCATION_BACKGROUNDS.residence!.bg}
@@ -142,8 +142,8 @@ const SceneStage: React.FC<SceneStageProps> = React.memo(({
         </div>
 
         {/* Ground Layer */}
-        <div className="w-full relative z-10 -mt-1">
-          <pre className="ascii-art text-[8px] sm:text-[10px] opacity-40 leading-none w-full text-center select-none pointer-events-none" style={{ color: 'var(--terminal-color)' }}>
+        <div className="w-full z-10 pointer-events-none" style={{ marginTop: '-11px' }}>
+          <pre className="ascii-art text-[10px] opacity-40 leading-none w-full text-center m-0" style={{ color: 'var(--terminal-color)' }}>
             {location ? LOCATION_BACKGROUNDS[location.id]?.ground : LOCATION_BACKGROUNDS.residence!.ground}
           </pre>
         </div>

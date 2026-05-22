@@ -38,7 +38,7 @@ interface UseCustomerSpawnParams {
   activeMenu: string[];
   setCustomer: React.Dispatch<React.SetStateAction<Customer | null>>;
   setOrderQueue: React.Dispatch<React.SetStateAction<OrderQueueItem[]>>;
-  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'COOKING'>>;
+  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'COOKING' | 'SERVE'>>;
   setPatience: React.Dispatch<React.SetStateAction<number>>;
   setPatienceMultiplier: React.Dispatch<React.SetStateAction<number>>;
   setActiveQueueIndex: React.Dispatch<React.SetStateAction<number | null>>;
@@ -76,7 +76,6 @@ export function useCustomerSpawn({
   isMachineOnFire,
   hasSeenShopTutorial,
   activeMenu,
-  servedCount,
   setCustomer,
   setOrderQueue,
   setServingPhase,

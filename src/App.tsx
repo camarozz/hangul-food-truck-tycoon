@@ -70,8 +70,7 @@ ${propAscii}
   |    [${winChar.repeat(9)}]    |___o|\\_
   |    _              |   _|  |
 {{CHASSIS}}
-${wheels}
-  `;
+${wheels}`;
 };
 
 // ─── Local sub-components ─────────────────────────────────────────────────────
@@ -491,8 +490,7 @@ function AppShell() {
                 </div>
                 <div className="flex-1 w-full h-full flex gap-1 min-h-[180px]">
                   {Array.from({ length: 7 }).map((_, i) => {
-                    const calDay = day - 1 + i;
-                    if (calDay < 0) return <div key={`cal-empty-${i}`} className="flex-1 border border-terminal/10 flex flex-col bg-black/20 opacity-20"><div className="text-center border-b border-terminal/10 py-1"><div className="text-[10px] font-bold">---</div></div></div>;
+                    const calDay = day + i;
                     const enWD = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
                     const koWD = ['월', '화', '수', '목', '금', '토', '일'];
                     const idx = (((calDay - 1) % 7) + 7) % 7;

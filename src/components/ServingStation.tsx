@@ -38,6 +38,7 @@ export default function ServingStation() {
   const [gameTime, setGameTime] = useState(location?.openTime || 660);
   const [isShiftSummaryOpen, setIsShiftSummaryOpen] = useState(false);
   const [isConfirmingAbort, setIsConfirmingAbort] = useState(false);
+  const [isConfirmingApologize, setIsConfirmingApologize] = useState(false);
   const patienceRef = useRef(patience);
   const customerRef = useRef(customer);
   const spawnCustomerRef = useRef<() => void>(() => {});
@@ -53,7 +54,7 @@ export default function ServingStation() {
   const greeting = useGreeting({
     customer,
     servingPhase,
-    setServingPhase: setServingPhase as any,
+    setServingPhase,
     setOrderQueue,
     setActiveQueueIndex,
     setPatience
@@ -70,7 +71,7 @@ export default function ServingStation() {
     isMachineOnFire: false,
     setCustomer,
     setOrderQueue,
-    setServingPhase: setServingPhase as any,
+    setServingPhase,
     setPatienceMultiplier,
     setPatience,
     setActiveQueueIndex,
@@ -86,7 +87,7 @@ export default function ServingStation() {
     setOrderQueue,
     activeQueueIndex,
     setActiveQueueIndex,
-    setServingPhase: setServingPhase as any,
+    setServingPhase,
     patience,
     totalEarned,
     totalRep,
@@ -133,6 +134,22 @@ export default function ServingStation() {
       setCustomer(null);
       setOrderQueue([]);
     }
+  };
+
+  const handleApologizeClick = () => {
+    if (!isConfirmingApologize) {
+      setIsConfirmingApologize(true);
+      setTimeout(() => setIsConfirmingApologize(false), 3000);
+      return;
+    }
+    setIsConfirmingApologize(false);
+    cooking.setFeedback({ message: '죄송합니다, 재고가 부족합니다. [-1 REP]', type: 'error' });
+    totalRep.current -= 1;
+    setShiftStats(prev => ({ ...prev, repEarned: prev.repEarned - 1 }));
+    setCustomer(null);
+    setOrderQueue([]);
+    cooking.resetEngine();
+    setTimeout(() => cooking.setFeedback(null), 2000);
   };
 
   const getInstructorContent = () => {
@@ -214,15 +231,15 @@ export default function ServingStation() {
         )}
       </AnimatePresence>
 
-      <div className="flex justify-between items-end border-b-2 border-terminal pb-2 shrink-0">
-        <div className="flex flex-col">
-          <span className="font-bold uppercase tracking-widest text-xs" style={{ color: 'var(--terminal-color)' }}>[ K-BITE EXPRESS ] (Open for Business)</span>
-          <span className="text-[10px] opacity-60">DAY: {day.toString().padStart(3, '0')} | FUNDS: {money.toLocaleString()}₩ ({toSinoKorean(money)}) | REP: {'★'.repeat(Math.max(0, Math.min(5, Math.floor(reputation / 20))))}{'☆'.repeat(Math.max(0, 5 - Math.floor(reputation / 20)))}</span>
+      <div className="flex justify-between items-end border-b-2 border-terminal pb-2 shrink-0 gap-4 overflow-hidden">
+        <div className="flex flex-col min-w-0">
+          <span className="font-bold uppercase tracking-widest text-xs whitespace-nowrap truncate" style={{ color: 'var(--terminal-color)' }}>[ K-BITE EXPRESS ] (Open for Business)</span>
+          <span className="text-[10px] opacity-60 whitespace-nowrap truncate">DAY: {day.toString().padStart(3, '0')} | FUNDS: {money.toLocaleString()}₩ ({toSinoKorean(money)}) | REP: {'★'.repeat(Math.max(0, Math.min(5, Math.floor(reputation / 20))))}{'☆'.repeat(Math.max(0, 5 - Math.floor(reputation / 20)))}</span>
         </div>
-        <div className="flex flex-col items-end">
-          <div className="flex items-center space-x-2">
-            <Clock size={14} className={rushHour ? 'text-red-500 animate-pulse' : ''} />
-            <span className={`font-bold ${rushHour ? 'text-red-500' : ''}`}>{formatKoreanTimeWithHint(gameTime)}</span>
+        <div className="flex flex-col items-end min-w-0 shrink-0">
+          <div className="flex items-center space-x-2 whitespace-nowrap">
+            <Clock size={14} className={`shrink-0 ${rushHour ? 'text-red-500 animate-pulse' : ''}`} />
+            <span className={`font-bold text-xs ${rushHour ? 'text-red-500' : ''}`}>{formatKoreanTimeWithHint(gameTime)}</span>
           </div>
           <div className="text-[9px] opacity-50 uppercase">
             {rushHour ? `[ ${rushHour.label} ]` : location ? `[ STATUS: ${location.koName} LULL ]` : ''}
@@ -234,7 +251,7 @@ export default function ServingStation() {
         <SceneStage 
           location={location}
           truckConfig={truckConfig}
-          truckAscii={getFrontViewAscii(truckConfig).split('\n')}
+          truckAscii={getFrontViewAscii(truckConfig).replace(/^\n/, '').trimEnd().split('\n')}
           customer={customer}
           activeMenu={activeMenu}
           servingPhase={servingPhase as any}
@@ -285,7 +302,7 @@ export default function ServingStation() {
         clearTrash={cooking.clearTrash}
         handleSlotClick={cooking.handleSlotClick}
         handleCogSlotClick={cooking.handleCogSlotClick}
-        checkAutomation={() => {}}
+        checkAutomation={cooking.checkAutomation}
         handleCogTileClick={cooking.handleCogTileClick}
       />
 
@@ -311,7 +328,7 @@ export default function ServingStation() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="grid grid-cols-1 md:grid-cols-4 gap-4 h-full"
+              className="grid grid-cols-1 md:grid-cols-5 gap-4 h-full"
             >
               <div className="md:col-span-3 h-full">
                 {(spawn.shiftTutorialStep > 0 && orderQueue.length > 0 && orderQueue.every(i => i.isCompleted === true)) ? (
@@ -325,40 +342,32 @@ export default function ServingStation() {
                   <InventoryPanel inventory={inventory} usedSlots={usedSlots} activeMenu={activeMenu} />
                 )}
               </div>
-              <div className="terminal-border p-3 flex flex-col justify-between bg-[#0c0c0c] h-full">
-                <div className="space-y-2">
-                  <div className="font-bold border-b border-terminal/30 pb-1 text-[10px] uppercase tracking-widest opacity-70">
-                    [ OPERATOR PANEL ]
-                  </div>
-                  <div className="flex flex-col gap-2">
+              <div className="md:col-span-2 terminal-border p-3 flex flex-col bg-[#0c0c0c] h-full">
+                <div className="font-bold border-b border-terminal/30 pb-1 mb-2 text-[10px] uppercase tracking-widest opacity-70">
+                  [ OPERATOR PANEL ]
+                </div>
+                <div className="flex flex-row gap-4 h-full items-stretch">
+                  <div className="flex flex-col gap-2 flex-1 justify-center">
                     <button
                       onClick={handleAbortClick}
-                      className="terminal-border border-red-900 text-red-500 bg-red-900/20 px-2 py-1.5 text-xs hover:bg-red-900/40 hover:text-red-400 font-bold uppercase tracking-widest transition-colors w-full"
+                      className="terminal-border border-red-900 text-red-500 bg-red-900/20 px-2 py-1.5 text-xs hover:bg-red-900/40 hover:text-red-400 font-bold uppercase tracking-widest transition-colors w-full h-full max-h-[3rem]"
                     >
                       {isConfirmingAbort ? '[ CONFIRM ABORT? ]' : 'ABORT SHIFT'}
                     </button>
                     {customer && (
                       <button
-                        onClick={() => {
-                          cooking.setFeedback({ message: '죄송합니다, 재고가 부족합니다. (Sorry, out of stock)', type: 'error' });
-                          totalRep.current -= 1;
-                          setShiftStats(prev => ({ ...prev, repEarned: prev.repEarned - 1 }));
-                          setCustomer(null);
-                          setOrderQueue([]);
-                          cooking.resetEngine();
-                          setTimeout(() => cooking.setFeedback(null), 2000);
-                        }}
-                        className="terminal-border border-yellow-900 text-yellow-500 bg-yellow-900/20 px-2 py-1.5 text-[10px] hover:bg-yellow-900/40 hover:text-yellow-400 font-bold uppercase tracking-widest transition-colors w-full flex items-center justify-center gap-1"
+                        onClick={handleApologizeClick}
+                        className="terminal-border border-yellow-900 text-yellow-500 bg-yellow-900/20 px-1 py-1.5 text-[10px] hover:bg-yellow-900/40 hover:text-yellow-400 font-bold uppercase tracking-widest transition-colors w-full h-full max-h-[3rem] flex items-center justify-center whitespace-nowrap"
                       >
-                        [ APOLOGIZE ] (Rep -1)
+                        {isConfirmingApologize ? 'CONFIRM APOLOGY?' : 'APOLOGIZE'}
                       </button>
                     )}
                   </div>
-                </div>
-                <button
-                  disabled={!customer || (servingPhase as any) !== 'SERVE'}
-                  className="terminal-button py-2 uppercase tracking-widest flex items-center justify-center gap-2 group w-full"
-                  onClick={() => {
+                  <div className="flex-1 border-l border-terminal/30 pl-4 flex items-center justify-center">
+                    <button
+                      disabled={!customer || (servingPhase as any) !== 'SERVE'}
+                      className="group relative border-2 border-terminal bg-terminal/10 p-2 text-terminal uppercase tracking-widest flex items-center justify-center font-bold text-lg hover:bg-terminal hover:text-[#0c0c0c] transition-all w-full h-full disabled:opacity-30 disabled:hover:bg-terminal/10 disabled:hover:text-terminal"
+                      onClick={() => {
                     audio.playSFX('CASH_REGISTER');
                     const finalTip = Math.floor(totalEarned.current * (patience > 60 ? 0.2 : 0.08));
                     totalEarned.current += finalTip;
@@ -381,8 +390,10 @@ export default function ServingStation() {
                     }, 800);
                   }}
                 >
-                  <span className="font-bold text-lg">SERVE</span>
-                </button>
+                  <span className="group-hover:scale-110 transition-transform">SERVE</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </motion.div>
           )}

@@ -150,8 +150,8 @@ interface GameContextType {
   setCustomer: React.Dispatch<React.SetStateAction<Customer | null>>;
   orderQueue: OrderQueueItem[];
   setOrderQueue: React.Dispatch<React.SetStateAction<OrderQueueItem[]>>;
-  servingPhase: 'GREETING' | 'QUEUE' | 'COOKING';
-  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'COOKING'>>;
+  servingPhase: 'GREETING' | 'QUEUE' | 'COOKING' | 'SERVE';
+  setServingPhase: React.Dispatch<React.SetStateAction<'GREETING' | 'QUEUE' | 'COOKING' | 'SERVE'>>;
   activeQueueIndex: number | null;
   setActiveQueueIndex: React.Dispatch<React.SetStateAction<number | null>>;
 
@@ -249,7 +249,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   // Serving session (lifted for dev panel access)
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [orderQueue, setOrderQueue] = useState<OrderQueueItem[]>([]);
-  const [servingPhase, setServingPhase] = useState<'GREETING' | 'QUEUE' | 'COOKING'>('GREETING');
+  const [servingPhase, setServingPhase] = useState<'GREETING' | 'QUEUE' | 'COOKING' | 'SERVE'>('GREETING');
   const [activeQueueIndex, setActiveQueueIndex] = useState<number | null>(null);
 
   // Tutorials
