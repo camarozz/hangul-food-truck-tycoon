@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix 05_Digital_Prototype ci",
+  "buildCommand": "bash scripts/vercel-build.sh",
+  "outputDirectory": "05_Digital_Prototype/dist"
+}

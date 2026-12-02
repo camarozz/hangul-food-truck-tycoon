@@ -1,0 +1,106 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+
+export const GAME_VERSION = "v1.5.2";
+
+// ====================== CENTRALIZED UI STRINGS ======================
+export const UI_STRINGS = {
+  MENU_OPTIONS: {
+    openShop: { label: 'OPEN SHOP', koLabel: '장사 시작', desc: 'Just start! Low Attract/Random Cust.' },
+    viewMap: { label: 'VIEW MAP', koLabel: '지도', desc: 'Target locations/Neighborhood analysis.' },
+    kitchen: { label: 'KITCHEN', koLabel: '주방', desc: 'Research & Compose new dishes (Hangul practice).' },
+    customize: { label: 'CUSTOMIZE', koLabel: '차량 튜닝', desc: 'Alter truck visual (Colors/Adjectives).' },
+    research: { label: 'RESEARCH', koLabel: '연구', desc: 'Buy truck mechanical upgrades (Fast grill/Better engine).' },
+    restock: { label: 'RESTOCK', koLabel: '비품 구매', desc: 'Buy ingredients, gasoline, and supplies.' },
+    alba: { label: 'ALBA (PART-TIME)', koLabel: '아르바이트', desc: 'Work a part-time job to earn emergency capital (Performance-based).' },
+    exit: { label: 'EXIT GAME', koLabel: '게임 종료', desc: 'Return to boot screen.' },
+  },
+
+
+  PRE_FLIGHT_ADVISORY: 'Different neighborhoods have unique trends and politeness requirements. Check the "VIEW MAP" analysis for optimal service.',
+
+  LOG_MESSAGES: {
+    orientationComplete: '> ORIENTATION COMPLETE. Full system access granted.',
+    dayStarted: (day: number) => `Day ${day} started. Market prices updated.`,
+    spoiled: (count: number) => `WARNING: ${count} ingredient batches have spoiled!`,
+    storageCheck: (slots: number, max: number) => `> [ STORAGE CHECK ]: ${slots}/${max} Slots active. Status Nominal.`,
+    storageWarning: (slots: number, max: number) => `> WARNING: Storage is ${slots}/${max}. Capacity exceeded.`,
+  },
+} as const;
+
+// ====================== TRUCK CONFIG DATA ======================
+// Centralized here so both App.tsx and GameContext.tsx can import without circular deps
+
+import type { TruckAdjective, TruckColor, TruckProp, TruckWindow, TruckWheel, TruckGrill, TruckUnderglow, TruckConfig, Inventory, CalendarEvent } from './types';
+
+export const TRUCK_ADJECTIVES: TruckAdjective[] = [
+  { id: 'standard', text: '기본', meaning: 'Standard', attraction: { residence: 1.0, park: 1.0 } }
+];
+
+export const TRUCK_COLORS: TruckColor[] = [
+  { id: 'red', text: '빨간', meaning: 'Red', hex: '#ff4444' },
+  { id: 'blue', text: '파란', meaning: 'Blue', hex: '#4444ff' },
+  { id: 'yellow', text: '노란', meaning: 'Yellow', hex: '#ffff00' },
+  { id: 'black', text: '까만', meaning: 'Black', hex: '#666666' },
+];
+
+export const TRUCK_PROPS: TruckProp[] = [
+  { id: 'none', text: '없음', meaning: 'None', ascii: `` },
+  { id: 'burger', text: '버거', meaning: 'Burger Dome', ascii: `       ___________\n    .' *     *     '.\n   (_____*________*__)\n   {.-'_.-_.-'_.-_.-'}\n   :MMMMMMMMMMM\\_/MMM:\n    \\_______________/` },
+  { id: 'fries', text: '감자튀김', meaning: 'French Fries', ascii: `       \\\\ //||\\\\ ///   \n     \\\\ \\\\||/||/|/ //\n    |===============|\n     \\             /\n      \\   =====   /\n       \\_________/` },
+  { id: 'gimbap', text: '김밥', meaning: 'Gimbap', ascii: `        __________\n     .'.. : .:. '. '.\n    / : /V\\ (o) : \\  \\\n    | : [=] MMM . |  |\n    \\  ' :.. : '  /  /\n     '-._______.-'_-'` },
+  { id: 'taco', text: '타코', meaning: 'Taco', ascii: `        _________\n      _/@_@@@_@~@@\\\n     /     '    \\@@\\\n    /   '     '  \\@@|\n    | '    '   .  |@|\n     \\_____________\\/` }
+];
+
+export const TRUCK_WINDOWS: TruckWindow[] = [
+  { id: 'standard', text: '기본', meaning: 'Clear', ascii: '=' },
+  { id: 'tinted', text: '코팅', meaning: 'Tinted', ascii: '#' },
+  { id: 'slatted', text: '슬랫', meaning: 'Slatted', ascii: '/' }
+];
+
+export const TRUCK_WHEELS: TruckWheel[] = [
+  { id: 'standard', text: '기본', meaning: 'Standard', ascii: '(@)' },
+  { id: 'offroad', text: '오프로드', meaning: 'Off-Road', ascii: '[#]' },
+  { id: 'spinner', text: '스피너', meaning: 'Spinner', ascii: '(*)' },
+  { id: 'retro', text: '클래식', meaning: 'Retro', ascii: '(O)' }
+];
+
+export const TRUCK_GRILLS: TruckGrill[] = [
+  { id: 'standard', text: '기본', meaning: 'Standard', ascii: '==' },
+  { id: 'aggressive', text: '공격적인', meaning: 'Aggressive', ascii: '//' },
+  { id: 'heavy', text: '무거운', meaning: 'Heavy Duty', ascii: '||' }
+];
+
+export const TRUCK_UNDERGLOWS: TruckUnderglow[] = [
+  { id: 'none', text: '없음', meaning: 'None', ascii: '_____________', hex: 'transparent' },
+  { id: 'cyan', text: '싸이언', meaning: 'Neon Cyan', ascii: '=============', hex: '#00ffff' },
+  { id: 'pink', text: '핑크', meaning: 'Neon Pink', ascii: '=============', hex: '#ff00ff' }
+];
+
+export const DEFAULT_TRUCK_CONFIG: TruckConfig = {
+  adjective: TRUCK_ADJECTIVES[0]!,
+  color: TRUCK_COLORS[2]!,
+  signboard: '버거',
+  prop: TRUCK_PROPS[0]!,
+  window: TRUCK_WINDOWS[0]!,
+  wheel: TRUCK_WHEELS[0]!,
+  grill: TRUCK_GRILLS[0]!,
+  underglow: TRUCK_UNDERGLOWS[0]!,
+  hasDoubleTires: false
+};
+
+export const DEFAULT_INVENTORY: Inventory = {
+  batches: [
+    { id: 'bun', quantity: 12, daysLeft: -1 },
+    { id: 'beef', quantity: 10, daysLeft: 3 },
+    { id: 'soda', quantity: 5, daysLeft: -1 },
+    { id: 'cheese', quantity: 5, daysLeft: 4 },
+    { id: 'onion', quantity: 5, daysLeft: 6 }
+  ],
+  maxStorage: 10,
+  shelfLifeModifier: 0
+};
+

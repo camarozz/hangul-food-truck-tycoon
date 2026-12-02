@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+coverage/
+target/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Rust/Tauri/WASM build artifacts
+src/wasm-pkg/
+src-tauri/gen/

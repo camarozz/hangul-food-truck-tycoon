@@ -1,0 +1,43 @@
+{
+  "name": "kbite-tycoon-prototype",
+  "private": true,
+  "version": "1.5.2",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/ensure-wasm.mjs",
+    "dev": "vite",
+    "build": "node scripts/ensure-wasm.mjs --release && vite build",
+    "preview": "vite preview",
+    "prelint": "node scripts/ensure-wasm.mjs",
+    "lint": "tsc --noEmit",
+    "audit": "npm run lint && node scripts/audit-data.mjs",
+    "tauri": "tauri",
+    "core:test": "cargo test -p kbite-core",
+    "core:check": "cargo check --workspace",
+    "core:wasm": "node scripts/ensure-wasm.mjs --force",
+    "core:watch": "node scripts/watch-core.mjs",
+    "sim": "cargo run -p kbite-core --bin kbite_sim --release --",
+    "check": "npm run core:test && npm run core:wasm && npm run audit && cargo check -p kbite-tauri",
+    "lint:rust": "cargo fmt --all --check -- -l || echo [warn-only] rustfmt: the files above need formatting && cargo clippy -q --workspace --all-targets",
+    "ci": "npm run check && npm run lint:rust"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@tauri-apps/api": "^2.9.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.552.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "@types/node": "^22.15.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.1"
+  }
+}

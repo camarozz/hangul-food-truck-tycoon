@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capability for K-BITE Tycoon main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

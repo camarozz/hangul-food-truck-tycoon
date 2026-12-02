@@ -2,7 +2,12 @@ node_modules/
 build/
 dist/
 coverage/
+target/
 .DS_Store
 *.log
 .env*
 !.env.example
+
+# K-BITE Tycoon Rust/Tauri/WASM build artifacts
+05_Digital_Prototype/src/wasm-pkg/
+05_Digital_Prototype/src-tauri/gen/

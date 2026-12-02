@@ -1,30 +1,18 @@
 {
-  "name": "react-example",
+  "name": "kbite-tycoon-root",
   "private": true,
-  "version": "1.5.1c",
-  "type": "module",
+  "description": "Convenience entry point: forwards npm scripts to the prototype in 05_Digital_Prototype/.",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@google/genai": "^1.31.0",
-    "@tailwindcss/vite": "^4.1.14",
-    "@vitejs/plugin-react": "^5.0.4",
-    "lucide-react": "^0.552.0",
-    "framer-motion": "^12.4.7",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "vite": "^6.2.1"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.5",
-    "@types/react": "^19.0.10",
-    "@types/react-dom": "^19.0.4",
-    "autoprefixer": "^10.4.21",
-    "tailwindcss": "^4.1.14",
-    "typescript": "~5.8.2"
+    "dev": "npm --prefix 05_Digital_Prototype run dev",
+    "build": "npm --prefix 05_Digital_Prototype run build",
+    "lint": "npm --prefix 05_Digital_Prototype run lint",
+    "audit": "npm --prefix 05_Digital_Prototype run audit",
+    "tauri": "npm --prefix 05_Digital_Prototype run tauri --",
+    "check": "npm --prefix 05_Digital_Prototype run check",
+    "ci": "npm --prefix 05_Digital_Prototype run ci",
+    "core:test": "npm --prefix 05_Digital_Prototype run core:test",
+    "core:wasm": "npm --prefix 05_Digital_Prototype run core:wasm",
+    "core:watch": "npm --prefix 05_Digital_Prototype run core:watch",
+    "sim": "npm --prefix 05_Digital_Prototype run sim --"
   }
 }

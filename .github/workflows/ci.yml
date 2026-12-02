@@ -1,0 +1,56 @@
+# Runs the same pre-commit check as `npm run ci` locally:
+# core tests + WASM build + tsc & data audit + Tauri check, then rustfmt / clippy in warn-only mode.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System libraries for the Tauri check
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: 05_Digital_Prototype
+
+      - name: Install wasm-pack
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: 05_Digital_Prototype/package-lock.json
+
+      - name: npm ci
+        working-directory: 05_Digital_Prototype
+        run: npm ci
+
+      # The Tauri config points frontendDist at ../dist; the check doesn't need a real build.
+      - name: Placeholder frontend dist
+        run: mkdir -p 05_Digital_Prototype/dist
+
+      - name: npm run ci
+        run: npm run ci

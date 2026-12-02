@@ -1,0 +1,325 @@
+{
+  "recipes": {
+    "burger": {
+      "name": "Standard Burger",
+      "koName": "버거",
+      "enName": "Burger",
+      "label": "Burger (버거)",
+      "icon": "🍔",
+      "description": "The foundation of your empire. Simple and effective.",
+      "requirements": { "beef": 1, "bun": 1 },
+      "ingredients": [
+        { "id": "beef", "koName": "고기", "qwertyHint": "r h r l" },
+        { "id": "bun", "koName": "빵", "qwertyHint": "Q k d" }
+      ],
+      "methods": [
+        { "id": "grill", "koName": "굽다", "qwertyHint": "r n b e k" }
+      ],
+      "complexity": 1,
+      "unlocked": true,
+      "profitBonus": 0
+    },
+    "cheeseburger": {
+      "name": "Cheese Burger",
+      "koName": "치즈버거",
+      "enName": "Cheese Burger",
+      "label": "Cheese Burger (치즈버거)",
+      "icon": "🧀",
+      "description": "A creamy upgrade that customers love.",
+      "requirements": { "beef": 1, "bun": 1, "cheese": 1 },
+      "ingredients": [
+        { "id": "beef", "koName": "고기", "qwertyHint": "r h r l" },
+        { "id": "bun", "koName": "빵", "qwertyHint": "Q k d" },
+        { "id": "cheese", "koName": "치즈", "qwertyHint": "c l w m" }
+      ],
+      "methods": [
+        { "id": "grill", "koName": "굽다", "qwertyHint": "r n b e k" }
+      ],
+      "complexity": 2,
+      "unlocked": false,
+      "profitBonus": 1500
+    },
+    "fries": {
+      "name": "French Fries",
+      "koName": "감자튀김",
+      "enName": "French Fries",
+      "label": "French Fries (감자튀김)",
+      "icon": "🍟",
+      "description": "The perfect side dish. Requires a fryer.",
+      "requirements": { "potato": 1 },
+      "ingredients": [
+        { "id": "potato", "koName": "감자", "qwertyHint": "r a w k" }
+      ],
+      "methods": [
+        { "id": "fry", "koName": "튀기다", "qwertyHint": "x n r l e k" }
+      ],
+      "complexity": 2,
+      "unlocked": false,
+      "profitBonus": 1000
+    },
+    "kimchiburger": {
+      "name": "Kimchi Burger",
+      "koName": "김치버거",
+      "enName": "Kimchi Burger",
+      "label": "Kimchi Burger (김치버거)",
+      "icon": "🥬",
+      "description": "A spicy fusion that defines K-BITE.",
+      "requirements": { "beef": 1, "bun": 1, "kimchi": 1 },
+      "ingredients": [
+        { "id": "beef", "koName": "고기", "qwertyHint": "r h r l" },
+        { "id": "bun", "koName": "빵", "qwertyHint": "Q k d" },
+        { "id": "kimchi", "koName": "김치", "qwertyHint": "r l a w l" }
+      ],
+      "methods": [
+        { "id": "grill", "koName": "굽다", "qwertyHint": "r n b e k" }
+      ],
+      "complexity": 3,
+      "unlocked": false,
+      "profitBonus": 2500
+    },
+    "soda": {
+      "name": "Cold Soda",
+      "koName": "음료수",
+      "enName": "Soda",
+      "label": "Cold Soda (음료수)",
+      "icon": "🥤",
+      "description": "Refreshing carbonated beverage. High profit margin.",
+      "requirements": { "soda": 1 },
+      "ingredients": [
+        { "id": "soda", "koName": "음료수", "qwertyHint": "d m f f y t n" }
+      ],
+      "methods": [
+        { "id": "pour", "koName": "따르다", "qwertyHint": "E k f m e k" }
+      ],
+      "complexity": 1,
+      "unlocked": false,
+      "profitBonus": 1200
+    },
+    "juice": {
+      "name": "Organic Juice",
+      "koName": "주스",
+      "enName": "Juice",
+      "label": "Organic Juice (주스)",
+      "icon": "🧃",
+      "description": "Premium fruit juice for health-conscious customers.",
+      "requirements": { "juice": 1 },
+      "ingredients": [
+        { "id": "juice", "koName": "주스", "qwertyHint": "w n t m" }
+      ],
+      "methods": [
+        { "id": "pour", "koName": "따르다", "qwertyHint": "E k f m e k" }
+      ],
+      "complexity": 1,
+      "unlocked": false,
+      "profitBonus": 1800
+    }
+  },
+  "ingredients": {
+    "beef": { "icon": "🥩", "name": "Meat" },
+    "bun": { "icon": "🍞", "name": "Buns" },
+    "cheese": { "icon": "🧀", "name": "Cheese" },
+    "potato": { "icon": "🥔", "name": "Potatoes" },
+    "kimchi": { "icon": "🥬", "name": "Kimchi" },
+    "soda": { "icon": "🥤", "name": "Soda" },
+    "juice": { "icon": "🧃", "name": "Juice" },
+    "onion": { "icon": "🧅", "name": "Onion" },
+    "spicy_sauce": { "icon": "🌶️", "name": "Spicy Sauce", "infinite": true }
+  },
+  "marketCatalog": [
+    { "id": "beef", "name": "Meat", "koName": "고기", "unit": "1개", "counter": "개", "basePrice": 1500, "type": "FRESH", "shelfLife": 3 },
+    { "id": "potato", "name": "Potato", "koName": "감자", "unit": "1개", "counter": "개", "basePrice": 800, "type": "FRESH", "shelfLife": 4 },
+    { "id": "soda", "name": "Soda", "koName": "음료수", "unit": "1병", "counter": "병", "basePrice": 1200, "type": "DRY", "shelfLife": -1 },
+    { "id": "juice", "name": "Juice", "koName": "주스", "unit": "1병", "counter": "병", "basePrice": 1800, "type": "DRY", "shelfLife": -1 },
+    { "id": "gas", "name": "Gas", "koName": "가솔린", "unit": "1L", "counter": "리터", "basePrice": 1500, "type": "DRY", "shelfLife": -1 },
+    { "id": "bun", "name": "Bun", "koName": "빵", "unit": "1개", "counter": "개", "basePrice": 800, "type": "DRY", "shelfLife": -1 },
+    { "id": "cheese", "name": "Cheese", "koName": "치즈", "unit": "1개", "counter": "개", "basePrice": 2000, "type": "FRESH", "shelfLife": 4 },
+    { "id": "kimchi", "name": "Kimchi", "koName": "김치", "unit": "1근", "counter": "근", "basePrice": 3000, "type": "FRESH", "shelfLife": 5 },
+    { "id": "onion", "name": "Onion", "koName": "양파", "unit": "1개", "counter": "개", "basePrice": 500, "type": "FRESH", "shelfLife": 6 }
+  ],
+  "customerDialogue": {
+    "idleThoughts": [
+      "> It's quiet... too quiet.",
+      "> I hope the rent doesn't go up again next week.",
+      "> The weather is terrible today. Bad for business.",
+      "> Did I leave the fryer on? No, I'm just paranoid.",
+      "> If I get a 5-star rating, maybe I can finally upgrade this rust bucket.",
+      "> I wonder if the cat is okay at home.",
+      "> That last customer looked like someone I knew from school.",
+      "> My feet are killing me. I need new boots."
+    ],
+    "greetings": {
+      "formal": [
+        { "ko": "안녕하십니까", "en": "Hello" },
+        { "ko": "어서 오십시오", "en": "Welcome" },
+        { "ko": "무엇을 준비해 드릴까요?", "en": "What shall I prepare?" },
+        { "ko": "주문하시겠습니까?", "en": "Would you like to order?" }
+      ],
+      "polite": [
+        { "ko": "어서오세요", "en": "Welcome" },
+        { "ko": "안녕하세요, 뭐 드릴까요?", "en": "Hello, what can I get you?" },
+        { "ko": "주문 도와드릴까요?", "en": "Can I help with your order?" },
+        { "ko": "반갑습니다!", "en": "Nice to see you!" }
+      ],
+      "casual": [
+        { "ko": "안녕! 뭐 줄까?", "en": "Hi! What should I give you?" },
+        { "ko": "왔어? 뭐 먹을래?", "en": "You're here? What do you wanna eat?" },
+        { "ko": "배고프지? 주문해!", "en": "Hungry, right? Order up!" },
+        { "ko": "빨리 만들어 줄게!", "en": "I'll make it fast!" }
+      ]
+    },
+    "customerTypes": [
+      { "type": "STUDENT", "politeness": "CASUAL", "label": "Student (Casual)" },
+      { "type": "STANDARD", "politeness": "POLITE", "label": "Citizen (Polite)" },
+      { "type": "VIP", "politeness": "FORMAL", "label": "Inspector (Formal)" }
+    ]
+  },
+  "calendarEvents": [
+    {
+      "day": 2,
+      "title": "Rain Expected",
+      "koTitle": "비",
+      "description": "Rain expected tomorrow. Warm food demand +20%.",
+      "type": "WEATHER",
+      "impact": "Warm Food +20%"
+    },
+    {
+      "day": 7,
+      "title": "University Festival",
+      "koTitle": "대학 축제",
+      "description": "Expect huge crowds and casual speech.",
+      "type": "FESTIVAL",
+      "impact": "Volume +50%"
+    },
+    {
+      "day": 9,
+      "title": "Monthly Rent",
+      "koTitle": "월세",
+      "description": "Rent due for the truck parking space.",
+      "type": "RENT",
+      "impact": "-150,000₩"
+    },
+    {
+      "day": 4,
+      "title": "Veggie Market Surge",
+      "koTitle": "채소 붐",
+      "description": "Fresh vegetable trend is huge today.",
+      "type": "CUSTOM",
+      "impact": "Veggie dishes +60% demand • Meat dishes -40%",
+      "demandModifiers": { "burger": 0.6, "cheeseburger": 0.6, "kimchiburger": 0.6, "fries": 1.0, "soda": 1.0, "juice": 1.6 }
+    },
+    {
+      "day": 11,
+      "title": "Spicy Challenge Day",
+      "koTitle": "매운 맛 챌린지",
+      "description": "Students are craving extreme spice today.",
+      "type": "CUSTOM",
+      "impact": "Spicy dishes +80% demand",
+      "demandModifiers": { "kimchiburger": 1.8, "burger": 0.9, "cheeseburger": 0.9, "fries": 1.3 }
+    },
+    {
+      "day": 15,
+      "title": "Premium Meat Festival",
+      "koTitle": "프리미엄 고기 축제",
+      "description": "High-end meat demand is through the roof.",
+      "type": "CUSTOM",
+      "impact": "Beef dishes +70% demand",
+      "demandModifiers": { "burger": 1.7, "cheeseburger": 1.7, "kimchiburger": 1.7, "fries": 0.8 }
+    }
+  ],
+  "sovWords": [
+    { "id": "o1", "text": "고기", "meaning": "Meat", "type": "object", "icon": "🥩", "ingredientId": "beef" },
+    { "id": "o2", "text": "감자", "meaning": "Potato", "type": "object", "icon": "🥔", "ingredientId": "potato" },
+    { "id": "o3", "text": "치즈", "meaning": "Cheese", "type": "object", "icon": "🧀", "ingredientId": "cheese" },
+    { "id": "o4", "text": "김치", "meaning": "Kimchi", "type": "object", "icon": "🥬", "ingredientId": "kimchi" },
+    { "id": "l1", "text": "튀김기", "meaning": "Fryer", "type": "location", "icon": "🍟" },
+    { "id": "l2", "text": "그릴", "meaning": "Grill", "type": "location", "icon": "♨️" },
+    { "id": "v1", "text": "굽다", "meaning": "To Grill", "type": "verb", "icon": "🔥" },
+    { "id": "v2", "text": "튀기다", "meaning": "To Fry", "type": "verb", "icon": "⚡" },
+    { "id": "p2", "text": "를", "meaning": "Object Cog", "type": "particle" },
+    { "id": "p3", "text": "에서", "meaning": "Location Cog", "type": "particle" },
+    { "id": "p4", "text": "요", "meaning": "Polite Cog", "type": "particle" },
+    { "id": "p5", "text": "습니다", "meaning": "Formal Cog", "type": "particle" },
+    { "id": "p6", "text": "에", "meaning": "In/To Cog", "type": "particle" },
+    { "id": "o5", "text": "양파", "meaning": "Onion", "type": "object", "icon": "🧅", "ingredientId": "onion" },
+    { "id": "o6", "text": "매운 소스", "meaning": "Spicy Sauce", "type": "object", "icon": "🌶️", "ingredientId": "spicy_sauce" },
+    { "id": "v3", "text": "넣다", "meaning": "To Add", "type": "verb", "icon": "➕" },
+    { "id": "o8", "text": "탄산음료", "meaning": "Soda", "type": "object", "icon": "🧪", "ingredientId": "soda" },
+    { "id": "o9", "text": "주스", "meaning": "Juice", "type": "object", "icon": "🧃", "ingredientId": "juice" },
+    { "id": "v4", "text": "따르다", "meaning": "Pour", "type": "verb", "icon": "💧" },
+    { "id": "l3", "text": "컵", "meaning": "Cup", "type": "location", "icon": "🥛" }
+  ],
+  "grammarKnowledgeBase": {
+    "ERR_PARTICLE_ESEO_IN_GARNISH": {
+      "code": "ERR_PARTICLE_ESEO_IN_GARNISH",
+      "category": "SOV_PARTICLE",
+      "title": "STATIC TARGET [에] vs DYNAMIC ACTION [에서]",
+      "koRule": "완성된 음식(버거)에 재료를 추가할 때는 행동 장소 조사 [에서]를 쓸 수 없습니다. 정적인 대상/도착점 조사 [에]를 쓰거나 생략하세요.",
+      "enHint": "[에서] marks a location of dynamic cooking (grilling/frying). When placing a garnish onto a target item ([버거]), use [에] (onto/into) or omit the location particle.",
+      "wrongExample": "[버거][에서] [양파][를] [넣다] (✗)",
+      "correctExample": "[버거][에] [양파][를] [넣다] (✓)"
+    },
+    "ERR_PARTICLE_E_FOR_DYNAMIC_COOK": {
+      "code": "ERR_PARTICLE_E_FOR_DYNAMIC_COOK",
+      "category": "SOV_PARTICLE",
+      "title": "DYNAMIC COOKING REQUIRES [에서]",
+      "koRule": "그릴이나 튀김기에서 조리(굽다/튀기다)할 때는 동작이 이루어지는 장소 조사 [에서]를 사용해야 합니다.",
+      "enHint": "Active cooking verbs like [굽다] (to grill) and [튀기다] (to fry) happen AT an appliance. Always attach [에서] (at/in) to [그릴] or [튀김기], not [에].",
+      "wrongExample": "[그릴][에] [고기][를] [굽다] (✗)",
+      "correctExample": "[그릴][에서] [고기][를] [굽다] (✓)"
+    },
+    "ERR_MISSING_LOCATION_PARTICLE": {
+      "code": "ERR_MISSING_LOCATION_PARTICLE",
+      "category": "SOV_PARTICLE",
+      "title": "MISSING LOCATION PARTICLE ([에서] / [에])",
+      "koRule": "조리 기구(그릴/튀김기) 뒤에는 [에서]를, 용기(컵) 뒤에는 [에]를 붙여야 문장이 성립합니다.",
+      "enHint": "Phase 1 appliances require a location particle: attach [에서] to [그릴]/[튀김기] for cooking, or [에] to [컵] when pouring drinks.",
+      "wrongExample": "[그릴] [고기][를] [굽다] (✗)",
+      "correctExample": "[그릴][에서] [고기][를] [굽다] (✓)"
+    },
+    "ERR_MISSING_OBJECT_PARTICLE": {
+      "code": "ERR_MISSING_OBJECT_PARTICLE",
+      "category": "SOV_PARTICLE",
+      "title": "MISSING OBJECT PARTICLE [를]",
+      "koRule": "타동사(굽다, 튀기다, 넣다, 따르다) 앞의 재료 명사에는 목적격 조사 [을/를]을 반드시 붙여야 합니다.",
+      "enHint": "Transitive cooking verbs ([굽다], [튀기다], [넣다], [따르다]) require the object particle [를] attached to the ingredient noun.",
+      "wrongExample": "[그릴][에서] [고기] [굽다] (✗)",
+      "correctExample": "[그릴][에서] [고기][를] [굽다] (✓)"
+    },
+    "ERR_LOCATION_VERB_MISMATCH": {
+      "code": "ERR_LOCATION_VERB_MISMATCH",
+      "category": "SOV_SEMANTICS",
+      "title": "APPLIANCE & COOKING VERB MISMATCH",
+      "koRule": "조리 기구와 동사가 일치해야 합니다: 그릴 ↔ 굽다, 튀김기 ↔ 튀기다, 컵 ↔ 따르다.",
+      "enHint": "Each station pairs with its matching verb: [그릴] (Grill) ↔ [굽다] (To Grill), [튀김기] (Fryer) ↔ [튀기다] (To Fry), [컵] (Cup) ↔ [따르다] (To Pour).",
+      "wrongExample": "[그릴][에서] [감자][를] [튀기다] (✗)",
+      "correctExample": "[튀김기][에서] [감자][를] [튀기다] (✓)"
+    },
+    "ERR_GARNISH_BEFORE_CORE": {
+      "code": "ERR_GARNISH_BEFORE_CORE",
+      "category": "SOV_SEQUENCE",
+      "title": "CORE INGREDIENT REQUIRED BEFORE GARNISH",
+      "koRule": "치즈버거/김치버거는 기본 버거에 핵심 재료(치즈/김치)를 먼저 넣은 뒤 추가 토핑(양파/매운 소스)을 넣어야 합니다.",
+      "enHint": "For specialty burgers ([치즈버거] / [김치버거]), add the core upgrade ([치즈] or [김치]) to the base [버거] BEFORE adding optional garnishes ([양파] / [매운 소스]).",
+      "wrongExample": "Step 2A: [버거] [양파][를] [넣다] (✗)",
+      "correctExample": "Step 2A: [버거] [치즈][를] [넣다] → Step 2B: [양파][를] [넣다] (✓)"
+    },
+    "ERR_WRONG_INGREDIENT_FOR_ORDER": {
+      "code": "ERR_WRONG_INGREDIENT_FOR_ORDER",
+      "category": "SOV_SEMANTICS",
+      "title": "INGREDIENT DOES NOT MATCH ORDER TICKET",
+      "koRule": "주문서의 메뉴 및 추가 토핑 요청과 일치하는 재료를 선택하세요.",
+      "enHint": "The selected ingredient or garnish does not match the customer's active order item on the ticket.",
+      "wrongExample": "Order: [탄산음료] → Input: [컵][에] [주스][를] [따르다] (✗)",
+      "correctExample": "Order: [탄산음료] → Input: [컵][에] [탄산음료][를] [따르다] (✓)"
+    },
+    "ERR_COUNTER_SYSTEM_MISMATCH": {
+      "code": "ERR_COUNTER_SYSTEM_MISMATCH",
+      "category": "NUMBER_SYSTEM",
+      "title": "NATIVE KOREAN vs SINO-KOREAN NUMBER SYSTEM",
+      "koRule": "수량 단위(개, 병, 근) 앞에는 고유어 수사(하나/한, 둘/두, 열, 스물)를 쓰고, 리터(L)나 원(₩) 앞에는 한자어 수사(일, 이, 십, 백)를 씁니다.",
+      "enHint": "Physical item counters ([개], [병], [근]) require Native Korean numbers ([한/하나], [열], [스물]). Metric/currency units ([리터], [원]) require Sino-Korean numbers ([일], [십], [백]).",
+      "wrongExample": "고기 십 개 (✗) / 가솔린 열 리터 (✗)",
+      "correctExample": "고기 열 개 (✓) / 가솔린 십 리터 (✓)"
+    }
+  }
+}
